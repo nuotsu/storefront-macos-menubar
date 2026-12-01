@@ -425,6 +425,19 @@ final class AppState {
         return true
     }
 
+    /// Shift+T: opens the selected store's live theme in the editor, if it has loaded.
+    @discardableResult
+    func openLiveThemeLink() -> Bool {
+        guard let store = selectedStore,
+              let rowIndex = linkRows(for: .themes, store: store).firstIndex(where: { $0.isLiveTheme }),
+              let section = enabledSections.firstIndex(of: .themes) else { return false }
+        let row = linkRows(for: .themes, store: store)[rowIndex]
+        guard let url = row.url(for: store.myshopifyDomain) else { return false }
+        focusCardLink(section: enabledSections[section], rowIndex: rowIndex)
+        openStoreLink(url, keepOpen: false)
+        return true
+    }
+
     /// Opens the selected store's admin (panel shortcut; closes the panel).
     func openSelectedAdmin() {
         guard let url = selectedStore?.adminURL else { return }

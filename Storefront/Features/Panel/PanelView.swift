@@ -348,6 +348,10 @@ struct PanelView: View {
             appState.openFocusedCreateLink()
             return .handled
         }
+        if keyPress.modifiers == .shift, keyPress.characters == "T",
+           appState.openLiveThemeLink() {
+            return .handled
+        }
         if keyPress.modifiers.isDisjoint(with: [.command, .option, .control, .shift]),
            keyPress.characters.count == 1,
            let key = keyPress.characters.lowercased().first,
